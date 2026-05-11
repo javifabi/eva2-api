@@ -3,8 +3,19 @@ const Menu = require("../models/menuModel");
 exports.crearMenu = (req, res) => {
     const datos = req.body;
 
-    if (!datos.nombre_plato || !datos.descripcion || !datos.precio || !datos.categoria || !datos.calorias || datos.disponible === undefined) {
+    if (
+        !datos.nombre_plato ||
+        !datos.descripcion ||
+        datos.precio === undefined ||
+        !datos.categoria ||
+        datos.calorias === undefined ||
+        datos.disponible === undefined
+    ) {
         return res.status(400).json({ mensaje: "Faltan datos obligatorios" });
+    }
+
+    if (datos.calorias < 0) {
+        return res.status(400).json({ mensaje: "Las calorías no pueden ser negativas" });
     }
 
     Menu.crear(datos, (error, resultado) => {
@@ -40,8 +51,19 @@ exports.obtenerMenu = (req, res) => {
 exports.actualizarMenu = (req, res) => {
     const datos = req.body;
 
-    if (!datos.nombre_plato || !datos.descripcion || !datos.precio || !datos.categoria || !datos.calorias || datos.disponible === undefined) {
+    if (
+        !datos.nombre_plato ||
+        !datos.descripcion ||
+        datos.precio === undefined ||
+        !datos.categoria ||
+        datos.calorias === undefined ||
+        datos.disponible === undefined
+    ) {
         return res.status(400).json({ mensaje: "Faltan datos obligatorios" });
+    }
+
+    if (datos.calorias < 0) {
+        return res.status(400).json({ mensaje: "Las calorías no pueden ser negativas" });
     }
 
     Menu.actualizar(req.params.id, datos, (error, resultado) => {
