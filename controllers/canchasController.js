@@ -3,7 +3,7 @@ const Cancha = require("../models/canchasModel");
 exports.crearCancha = (req, res) => {
     const datos = req.body;
 
-    if (!datos.nombre || !datos.tipo_superficie || !datos.capacidad_personas || !datos.precio_hora || datos.cubierta === undefined || !datos.horario_apertura || !datos.horario_cierre) {
+    if (!datos.nombre || !datos.tipo_superficie || !datos.capacidad_personas || !datos.precio_hora || !datos.horario_apertura || !datos.horario_cierre) {
         return res.status(400).json({ mensaje: "Faltan datos obligatorios" });
     }
 
@@ -40,7 +40,7 @@ exports.obtenerCancha = (req, res) => {
 exports.actualizarCancha = (req, res) => {
     const datos = req.body;
 
-    if (!datos.nombre || !datos.tipo_superficie || !datos.capacidad_personas || !datos.precio_hora || datos.cubierta === undefined || !datos.horario_apertura || !datos.horario_cierre) {
+    if (!datos.nombre || !datos.tipo_superficie || !datos.capacidad_personas || !datos.precio_hora || !datos.horario_apertura || !datos.horario_cierre) {
         return res.status(400).json({ mensaje: "Faltan datos obligatorios" });
     }
 
