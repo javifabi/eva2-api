@@ -4,8 +4,8 @@ const Cancha = {
     crear: (datos, callback) => {
         const sql = `
             INSERT INTO canchas_deportivas
-            (nombre, tipo_superficie, capacidad_personas, precio_hora, cubierta, horario_apertura, horario_cierre)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            (nombre, tipo_superficie, capacidad_personas, precio_hora, horario_apertura, horario_cierre)
+            VALUES (?, ?, ?, ?, ?, ?)
         `;
 
         db.query(sql, [
@@ -13,7 +13,6 @@ const Cancha = {
             datos.tipo_superficie,
             datos.capacidad_personas,
             datos.precio_hora,
-            datos.cubierta,
             datos.horario_apertura,
             datos.horario_cierre
         ], callback);
@@ -31,7 +30,7 @@ const Cancha = {
         const sql = `
             UPDATE canchas_deportivas
             SET nombre = ?, tipo_superficie = ?, capacidad_personas = ?, precio_hora = ?,
-                cubierta = ?, horario_apertura = ?, horario_cierre = ?
+                horario_apertura = ?, horario_cierre = ?
             WHERE id = ?
         `;
 
@@ -40,7 +39,6 @@ const Cancha = {
             datos.tipo_superficie,
             datos.capacidad_personas,
             datos.precio_hora,
-            datos.cubierta,
             datos.horario_apertura,
             datos.horario_cierre,
             id
